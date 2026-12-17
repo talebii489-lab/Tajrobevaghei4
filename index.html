@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>آزمایشگاه کارآگاه ماده | علوم تجربی پایه سوم ابتدایی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Persian-first with Sticker display feel) */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --error-container: #fee2e2;
+      --sky-container: #e0f4fc;
+      --grape-container: #f1e9fa;
+      --pink-soft: #fde8f4;
+      --focus: var(--primary);
+
+      /* Lab SVG illustration tokens */
+      --glass-stroke: #7c52aa;
+      --glass-fill: #f8fbff;
+      --ice-fill: #9ae2fa;
+      --ice-highlight: #e0f7ff;
+      --ice-stroke: #0096cc;
+      --water-fill: #38bdf8;
+      --water-deep: #0284c7;
+      --steam-fill: #e2d9f3;
+      --steam-stroke: #907898;
+      --wood-fill: #f59e0b;
+      --wood-stroke: #b45309;
+      --flame-outer: #f97316;
+      --flame-inner: #fde047;
+      --gold-bright: #fde047;
+      --gold-mid: #f59e0b;
+      --gold-deep: #b45309;
+      --gold-text: #451a03;
+      --lab-bench: #e8d8ec;
+
+      /* Type scale (Focused Tool + Kid-Friendly Readability) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Author Banner */
+    .main-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded);
+      background: var(--pink-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .site-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .site-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .site-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .author-badge-card {
+      background: var(--grape-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: 2px;
+    }
+
+    .author-role {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .author-org {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Step Progress Navigation */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .step-pill:hover {
+      background: var(--surface-container-low);
+      transform: var(--pop-scale);
+    }
+
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .step-pill.is-done {
+      background: var(--surface-container-low);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-pill.is-active .step-num {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+
+    .step-pill.is-done .step-num {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Screen Container */
+    .screen {
+      display: none;
+      gap: var(--space-lg);
+      animation: screenEnter var(--dur-long) var(--ease-out);
+    }
+    .screen.is-visible {
+      display: grid;
+    }
+
+    @keyframes screenEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Sticker Components */
+    .display {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .prose {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--pink-soft);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    .badge-grape {
+      background: var(--grape-container);
+      color: var(--secondary);
+    }
+
+    .badge-sky {
+      background: var(--sky-container);
+      color: var(--on-surface);
+    }
+
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-chip {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      min-height: 44px;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-chip.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 360px;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .pill-input {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      outline: none;
+    }
+
+    /* Screen 1 Layouts */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .goal-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+
+    .goal-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .identity-rows {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .identity-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+
+    .identity-key {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .identity-val {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .start-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    /* Screen 2: Phenomena Lab */
+    .lab-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .lab-tab {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: right;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      min-height: 60px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .lab-tab:hover { transform: var(--lift); }
+    .lab-tab.is-active {
+      border-color: var(--primary);
+      background: var(--pink-soft);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lab-stage-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-viewport {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .lab-svg {
+      width: 100%;
+      max-width: 440px;
+      height: 260px;
+      display: block;
+    }
+
+    /* SVG classes using CSS variables */
+    .svg-bench { fill: var(--lab-bench); }
+    .svg-glass { fill: var(--glass-fill); stroke: var(--glass-stroke); stroke-width: 3; stroke-linejoin: round; }
+    .svg-glass-lid { fill: var(--ice-highlight); stroke: var(--glass-stroke); stroke-width: 2.5; }
+    .svg-ice { fill: var(--ice-fill); stroke: var(--ice-stroke); stroke-width: 2.5; stroke-linejoin: round; }
+    .svg-ice-shine { fill: var(--ice-highlight); opacity: 0.75; }
+    .svg-water { fill: var(--water-fill); transition: all var(--dur-long) var(--ease-out); }
+    .svg-water-top { fill: var(--ice-fill); opacity: 0.85; }
+    .svg-wood { fill: var(--wood-fill); stroke: var(--wood-stroke); stroke-width: 2.5; stroke-linejoin: round; }
+    .svg-steam { fill: var(--steam-fill); stroke: var(--steam-stroke); stroke-width: 1.5; opacity: 0.85; }
+    .svg-flame-outer { fill: var(--flame-outer); }
+    .svg-flame-inner { fill: var(--flame-inner); }
+    .svg-particle-solid { fill: var(--tertiary); }
+    .svg-particle-liquid { fill: var(--primary); }
+    .svg-particle-gas { fill: var(--secondary); }
+    .svg-label-text { fill: var(--on-surface); font-family: var(--font-body); font-size: 13px; font-weight: 700; }
+    .svg-medal-ribbon { fill: var(--primary); }
+    .svg-medal-ribbon-side { fill: var(--secondary); }
+    .svg-medal-outer { fill: var(--gold-mid); stroke: var(--gold-deep); stroke-width: 3; }
+    .svg-medal-inner { fill: var(--gold-bright); stroke: var(--gold-deep); stroke-width: 2; }
+    .svg-medal-star { fill: var(--gold-deep); }
+
+    .controls-box {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .slider-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 10px;
+      cursor: pointer;
+    }
+
+    .readout-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .discovery-box {
+      background: var(--positive-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      border: 2px solid var(--positive);
+    }
+
+    /* Screen 3: Observation vs Inference Challenge */
+    .guide-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .guide-card-obs {
+      background: var(--sky-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .guide-card-inf {
+      background: var(--grape-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .progress-track {
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .challenge-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .statement-text {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .choice-btn {
+      min-height: 62px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .choice-btn:disabled { cursor: default; }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-banner.is-correct {
+      background: var(--positive-container);
+      border: 2px solid var(--positive);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--warning-container);
+      border: 2px solid var(--warning);
+    }
+
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .bucket-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .bucket-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Screen 4: Report Card & Medal */
+    .medal-showcase {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .medal-svg {
+      width: 168px;
+      height: 196px;
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .metric-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .metric-value {
+      font-size: var(--display-size);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Bottom Navigation Bar */
+    .screen-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Subtle Lab Animations */
+    @keyframes floatSteam {
+      0% { transform: translateY(6px); opacity: 0.35; }
+      50% { transform: translateY(-6px); opacity: 0.9; }
+      100% { transform: translateY(-16px); opacity: 0.25; }
+    }
+    .steam-anim {
+      animation: floatSteam 2s var(--ease-in-out) infinite;
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .step-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lab-tabs { grid-template-columns: 1fr; }
+      .lab-workspace { grid-template-columns: 1fr; }
+      .guide-pair { grid-template-columns: 1fr; }
+      .choice-row { grid-template-columns: 1fr; }
+      .buckets-grid { grid-template-columns: 1fr; }
+      .medal-showcase { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Main Static Header with Prominent Author & Org Identity -->
+    <header class="main-header">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-icon" aria-hidden="true">
+            <i data-lucide="flask-conical" width="28" height="28"></i>
+          </div>
+          <div>
+            <h1 class="site-title">آزمایشگاه <em>کارآگاه ماده</em></h1>
+            <p class="site-subtitle">علوم تجربی پایه سوم ابتدایی • درس سوم: مواد اطراف ما (جامد، مایع، گاز)</p>
+          </div>
+        </div>
+
+        <div class="author-badge-card">
+          <div class="author-role">
+            <i data-lucide="award" width="16" height="16" aria-hidden="true"></i>
+            <span>طراح و سرگروه آموزشی: یاسمن معدنی‌پور</span>
+          </div>
+          <div class="author-org">اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا</div>
+        </div>
+      </div>
+
+      <nav class="step-nav" aria-label="مراحل بازی آموزشی">
+        <button type="button" class="step-pill is-active" id="nav-step-1" onclick="goToScreen(1)">
+          <span class="step-num">۱</span>
+          <span>شناسنامه و ورود</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-step-2" onclick="goToScreen(2)">
+          <span class="step-num">۲</span>
+          <span>آزمایشگاه پدیده‌ها</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-step-3" onclick="goToScreen(3)">
+          <span class="step-num">۳</span>
+          <span>مشاهده یا استنباط</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-step-4" onclick="goToScreen(4)">
+          <span class="step-num">۴</span>
+          <span>کارنامه و مدال</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- SCREEN 1: Welcome & Identity -->
+    <section id="screen-1" class="screen is-visible" aria-label="صفحه ورود و شناسنامه">
+      <div class="hero-panel">
+        <span class="badge">
+          <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+          <span>آموزش علوم مبتنی بر پدیده‌های واقعی</span>
+        </span>
+        <h2 class="display">راز <em>مواد اطراف ما</em> را مثل یک کارآگاه کشف کن!</h2>
+        <p class="prose">
+          سلام کارآگاه کوچک! اطراف ما پر از چیزهای جالب است: یخ خنک، آب روان و بخارِ بازیگوش.
+          در این بازی مرحله‌به‌مرحله، ابتدا در آزمایشگاه سه پدیده واقعی را آزمایش می‌کنی، سپس مثل یک دانشمند
+          یاد می‌گیری بین «مشاهده» و «استنباط» تفاوت بگذاری و در پایان مدال طلایی کارآگاه علوم را بگیری.
+        </p>
+
+        <div class="start-row">
+          <div class="field-group">
+            <label class="field-label" for="student-name">نام کارآگاه کوچک (برای چاپ روی مدال و کارنامه):</label>
+            <input type="text" id="student-name" class="pill-input" placeholder="مثلاً: سارا، علی یا پارسا" oninput="updateStudentName(this.value)">
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="goToScreen(2)">
+            <span>ورود به آزمایشگاه پدیده‌ها</span>
+            <i data-lucide="arrow-left" width="20" height="20" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="intro-grid">
+        <article class="card card-grape">
+          <span class="badge badge-grape">شناسنامه اثر آموزشی</span>
+          <div class="identity-rows">
+            <div class="identity-row">
+              <span class="identity-key">نام بازی آموزشی</span>
+              <span class="identity-val">آزمایشگاه کارآگاه ماده</span>
+            </div>
+            <div class="identity-row">
+              <span class="identity-key">طراح و سرگروه آموزشی</span>
+              <span class="identity-val">یاسمن معدنی‌پور</span>
+            </div>
+            <div class="identity-row">
+              <span class="identity-key">مرجع سازمانی</span>
+              <span class="identity-val">اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا</span>
+            </div>
+            <div class="identity-row">
+              <span class="identity-key">پایه و درس هدف</span>
+              <span class="identity-val">سوم ابتدایی • درس ۳ علوم تجربی</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-sky">
+          <span class="badge badge-sky">اهداف پداگوژیک پدیده‌محور</span>
+          <ul class="goal-list">
+            <li class="goal-item">
+              <i class="goal-icon" data-lucide="eye" width="20" height="20" aria-hidden="true"></i>
+              <span><strong>کاوش مستقیم پدیده‌ها:</strong> تغییر دمای یخ، جابه‌جایی مایع بین ظرف‌ها و رفتار بخار آب و هوا.</span>
+            </li>
+            <li class="goal-item">
+              <i class="goal-icon" data-lucide="layers" width="20" height="20" aria-hidden="true"></i>
+              <span><strong>کشف ویژگی جامد، مایع و گاز:</strong> مقایسه شکل و فضای اشغال‌شده در هر حالت ماده.</span>
+            </li>
+            <li class="goal-item">
+              <i class="goal-icon" data-lucide="brain" width="20" height="20" aria-hidden="true"></i>
+              <span><strong>تفکیک مشاهده از استنباط:</strong> جداسازی دقیق «چه دیدم؟» از «چه نتیجه‌ای گرفتم؟».</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Phenomena Lab -->
+    <section id="screen-2" class="screen" aria-label="آزمایشگاه پدیده‌های ماده">
+      <div class="card">
+        <div class="readout-strip">
+          <div>
+            <h2 class="section-title">آزمایشگاه پدیده‌های واقعی</h2>
+            <p class="prose">هر سه پدیده را آزمایش کن و کشف خودت را ثبت کن تا برای مرحله بعد آماده شوی.</p>
+          </div>
+          <span class="badge badge-positive" id="lab-progress-badge">پدیده‌های کاوش‌شده: ۰ از ۳</span>
+        </div>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="انتخاب پدیده آزمایشگاه">
+        <button type="button" class="lab-tab is-active" id="tab-phenom-1" onclick="selectPhenom(1)">
+          <span>۱. ذوب شدن یخ (جامد)</span>
+          <span class="badge" id="status-phenom-1">در انتظار</span>
+        </button>
+        <button type="button" class="lab-tab" id="tab-phenom-2" onclick="selectPhenom(2)">
+          <span>۲. شکل‌پذیری مایع (مایع)</span>
+          <span class="badge" id="status-phenom-2">در انتظار</span>
+        </button>
+        <button type="button" class="lab-tab" id="tab-phenom-3" onclick="selectPhenom(3)">
+          <span>۳. بخار آب و هوا (گاز)</span>
+          <span class="badge" id="status-phenom-3">در انتظار</span>
+        </button>
+      </div>
+
+      <!-- Phenomenon 1: Ice Melting -->
+      <div id="panel-phenom-1" class="lab-workspace">
+        <div class="lab-stage-card">
+          <div class="readout-strip">
+            <h3 class="subhead">آزمایش ۱: وقتی یخ گرم می‌شود چه اتفاقی می‌افتد؟</h3>
+            <span class="badge badge-sky" id="ice-state-badge">حالت: جامد (شکل ثابت)</span>
+          </div>
+
+          <div class="stage-viewport">
+            <svg class="lab-svg" viewBox="0 0 400 240" aria-label="شبیه‌سازی ذوب شدن یخ در لیوان آزمایشگاه">
+              <!-- Lab bench -->
+              <rect x="20" y="205" width="360" height="14" rx="7" class="svg-bench"></rect>
+              <!-- Heat flame (shown when temp > 22) -->
+              <g id="ice-heat-glow" style="display: none;">
+                <path d="M185 204 C185 186, 200 176, 200 176 C200 176, 215 186, 215 204 Z" class="svg-flame-outer"></path>
+                <path d="M193 204 C193 193, 200 186, 200 186 C200 186, 207 193, 207 204 Z" class="svg-flame-inner"></path>
+              </g>
+              <!-- Beaker -->
+              <path d="M135 55 L135 190 Q135 202 147 202 L253 202 Q265 202 265 190 L265 55" class="svg-glass"></path>
+              <!-- Liquid water pool -->
+              <rect id="ice-water-rect" x="138" y="200" width="124" height="0" rx="6" class="svg-water"></rect>
+              <!-- Ice cube group -->
+              <g id="ice-cube-group" transform="translate(200, 160) scale(1)">
+                <rect x="-34" y="-34" width="68" height="68" rx="10" class="svg-ice"></rect>
+                <rect x="-24" y="-24" width="18" height="36" rx="6" class="svg-ice-shine"></rect>
+              </g>
+              <!-- Thermometer -->
+              <g transform="translate(320, 45)">
+                <rect x="-8" y="0" width="16" height="120" rx="8" class="svg-glass"></rect>
+                <circle cx="0" cy="128" r="15" class="svg-glass"></circle>
+                <rect id="thermo-bar" x="-4" y="80" width="8" height="42" rx="4" class="svg-particle-solid"></rect>
+                <circle cx="0" cy="128" r="10" class="svg-particle-solid"></circle>
+                <text id="thermo-text" x="0" y="160" text-anchor="middle" class="svg-label-text">۰° سانتی‌گراد</text>
+              </g>
+              <text id="ice-caption-svg" x="200" y="34" text-anchor="middle" class="svg-label-text">قطعه یخ جامد است و شکل ثابت دارد</text>
+            </svg>
+          </div>
+
+          <div class="controls-box">
+            <div class="slider-wrap">
+              <label class="field-label" for="ice-temp-slider">دمای محیط آزمایش را تغییر بده (از ۱۰- تا ۴۰+ درجه):</label>
+              <input type="range" id="ice-temp-slider" class="range-slider" min="-10" max="40" value="-5" oninput="setIceTemp(this.value)">
+            </div>
+            <div class="controls-row">
+              <button type="button" class="btn btn-chip" onclick="setIcePreset(-8)">فریزر (۸- درجه)</button>
+              <button type="button" class="btn btn-chip" onclick="setIcePreset(18)">دمای اتاق (۱۸+ درجه)</button>
+              <button type="button" class="btn btn-chip" onclick="setIcePreset(36)">گرمای خورشید (۳۶+ درجه)</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card card-pink">
+          <span class="badge">دفترچه کارآگاه • پدیده اول</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">با دقت نگاه کن!</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            وقتی دما در فریزر (زیر صفر) است، یخ چه شکلی دارد؟ حالا دما را به ۳۶+ درجه ببر. چه تغییری می‌بینی؟
+          </p>
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="btn-discover-1" onclick="markPhenomDiscovered(1)">
+              <i data-lucide="check-circle" width="18" height="18" aria-hidden="true"></i>
+              <span>ثبت کشف پدیده ذوب یخ</span>
+            </button>
+          </div>
+          <div id="discovery-note-1" class="discovery-box" style="display: none; margin-top: var(--space-md);">
+            <strong>یافته علمی کارآگاه:</strong>
+            <span>یخ در حالت جامد شکل ثابت و مشخصی دارد؛ اما با دریافت گرما ذوب می‌شود و به آب (مایع) تبدیل می‌شود که در کف ظرف پخش می‌گردد.</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Phenomenon 2: Liquid in Containers -->
+      <div id="panel-phenom-2" class="lab-workspace" style="display: none;">
+        <div class="lab-stage-card">
+          <div class="readout-strip">
+            <h3 class="subhead">آزمایش ۲: اگر آب را در ظرف‌های مختلف بریزیم چه می‌شود؟</h3>
+            <span class="badge badge-sky" id="liquid-readout-badge">مقدار آب: ۲۵۰ میلی‌لیتر</span>
+          </div>
+
+          <div class="stage-viewport">
+            <svg class="lab-svg" viewBox="0 0 400 240" aria-label="شبیه‌سازی شکل‌پذیری مایع در ظروف مختلف">
+              <rect x="20" y="205" width="360" height="14" rx="7" class="svg-bench"></rect>
+
+              <!-- Tall Cylinder -->
+              <g id="container-tall" style="display: block;">
+                <path d="M165 40 L165 196 Q165 204 173 204 L227 204 Q235 204 235 196 L235 40" class="svg-glass"></path>
+                <rect x="168" y="88" width="64" height="113" rx="4" class="svg-water"></rect>
+                <ellipse cx="200" cy="88" rx="32" ry="5" class="svg-water-top"></ellipse>
+                <text x="200" y="27" text-anchor="middle" class="svg-label-text">لیوان باریک و بلند (۲۵۰ میلی‌لیتر)</text>
+              </g>
+
+              <!-- Conical Flask -->
+              <g id="container-cone" style="display: none;">
+                <path d="M178 45 L178 88 L135 194 Q132 204 143 204 L257 204 Q268 204 265 194 L222 88 L222 45" class="svg-glass"></path>
+                <path d="M162 128 L138 193 Q136 201 144 201 L256 201 Q264 201 262 193 L238 128 Z" class="svg-water"></path>
+                <ellipse cx="200" cy="128" rx="38" ry="5" class="svg-water-top"></ellipse>
+                <text x="200" y="27" text-anchor="middle" class="svg-label-text">ارلن مخروطی (۲۵۰ میلی‌لیتر)</text>
+              </g>
+
+              <!-- Wide Bowl -->
+              <g id="container-wide" style="display: none;">
+                <path d="M100 120 L114 192 Q118 204 132 204 L268 204 Q282 204 286 192 L300 120" class="svg-glass"></path>
+                <path d="M109 156 L117 192 Q120 201 132 201 L268 201 Q280 201 283 192 L291 156 Z" class="svg-water"></path>
+                <ellipse cx="200" cy="156" rx="91" ry="6" class="svg-water-top"></ellipse>
+                <text x="200" y="27" text-anchor="middle" class="svg-label-text">کاسه پهن و کم‌عمق (۲۵۰ میلی‌لیتر)</text>
+              </g>
+
+              <!-- Solid Comparison Wood Cube -->
+              <g id="solid-compare-cube" style="display: none;">
+                <rect x="46" y="150" width="48" height="48" rx="6" class="svg-wood"></rect>
+                <text x="70" y="138" text-anchor="middle" class="svg-label-text">مکعب جامد</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="controls-box">
+            <div class="controls-row">
+              <button type="button" class="btn btn-chip is-selected" id="btn-c-tall" onclick="setLiquidContainer('tall')">لیوان باریک</button>
+              <button type="button" class="btn btn-chip" id="btn-c-cone" onclick="setLiquidContainer('cone')">ارلن مخروطی</button>
+              <button type="button" class="btn btn-chip" id="btn-c-wide" onclick="setLiquidContainer('wide')">کاسه پهن</button>
+              <button type="button" class="btn btn-chip" id="btn-solid-toggle" onclick="toggleSolidCompare()">مقایسه با مکعب جامد</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card card-grape">
+          <span class="badge badge-grape">دفترچه کارآگاه • پدیده دوم</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">شکل عوض شد یا مقدار آب؟</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            آب را در لیوان باریک، ارلن مخروطی و کاسه پهن امتحان کن. آیا شکل آب تغییر کرد؟ آیا مقدار ۲۵۰ میلی‌لیتر آب کم یا زیاد شد؟
+          </p>
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="btn-discover-2" onclick="markPhenomDiscovered(2)">
+              <i data-lucide="check-circle" width="18" height="18" aria-hidden="true"></i>
+              <span>ثبت کشف پدیده شکل‌پذیری مایع</span>
+            </button>
+          </div>
+          <div id="discovery-note-2" class="discovery-box" style="display: none; margin-top: var(--space-md);">
+            <strong>یافته علمی کارآگاه:</strong>
+            <span>مایع‌ها جاری می‌شوند و شکل ظرف خود را می‌گیرند؛ اما مقدار (حجم) آن‌ها تغییر نمی‌کند. برخلاف جامدها که شکل ثابت دارند.</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Phenomenon 3: Steam & Gases -->
+      <div id="panel-phenom-3" class="lab-workspace" style="display: none;">
+        <div class="lab-stage-card">
+          <div class="readout-strip">
+            <h3 class="subhead">آزمایش ۳: بخار آب و گازها چگونه رفتار می‌کنند؟</h3>
+            <span class="badge badge-sky" id="gas-state-badge">آزمایش: جوشاندن و بخار آب</span>
+          </div>
+
+          <div class="stage-viewport">
+            <svg class="lab-svg" viewBox="0 0 400 240" aria-label="شبیه‌سازی بخار آب و گازها">
+              <rect x="20" y="205" width="360" height="14" rx="7" class="svg-bench"></rect>
+
+              <!-- Boiling / Condensation mode -->
+              <g id="gas-mode-boil" style="display: block;">
+                <path d="M185 204 C185 186, 200 176, 200 176 C200 176, 215 186, 215 204 Z" class="svg-flame-outer"></path>
+                <path d="M193 204 C193 193, 200 186, 200 186 C200 186, 207 193, 207 204 Z" class="svg-flame-inner"></path>
+                <path d="M150 115 L150 188 Q150 198 160 198 L240 198 Q250 198 250 188 L250 115" class="svg-glass"></path>
+                <rect x="153" y="152" width="94" height="43" rx="4" class="svg-water"></rect>
+                <!-- Rising steam puffs -->
+                <g class="steam-anim">
+                  <circle cx="182" cy="94" r="11" class="svg-steam"></circle>
+                  <circle cx="204" cy="78" r="14" class="svg-steam"></circle>
+                  <circle cx="222" cy="96" r="10" class="svg-steam"></circle>
+                  <circle cx="195" cy="54" r="12" class="svg-steam"></circle>
+                </g>
+                <!-- Cool glass lid & droplets -->
+                <g id="gas-cool-lid" style="display: none;">
+                  <rect x="135" y="64" width="130" height="12" rx="6" class="svg-glass-lid"></rect>
+                  <circle cx="172" cy="82" r="4" class="svg-water"></circle>
+                  <circle cx="192" cy="84" r="4.5" class="svg-water"></circle>
+                  <circle cx="212" cy="82" r="4" class="svg-water"></circle>
+                  <circle cx="230" cy="83" r="3.5" class="svg-water"></circle>
+                  <text x="200" y="48" text-anchor="middle" class="svg-label-text">قطره‌های آب روی درپوش خنک!</text>
+                </g>
+                <text id="gas-boil-caption" x="200" y="26" text-anchor="middle" class="svg-label-text">بخار آب (گاز) بالا می‌رود و در فضا پخش می‌شود</text>
+              </g>
+
+              <!-- Balloon / Air mode -->
+              <g id="gas-mode-air" style="display: none;">
+                <ellipse id="air-balloon" cx="200" cy="112" rx="64" ry="74" class="svg-glass"></ellipse>
+                <path d="M192 186 L208 186 L200 198 Z" class="svg-glass"></path>
+                <circle cx="175" cy="85" r="6" class="svg-particle-gas"></circle>
+                <circle cx="220" cy="92" r="6" class="svg-particle-gas"></circle>
+                <circle cx="195" cy="118" r="6" class="svg-particle-gas"></circle>
+                <circle cx="170" cy="136" r="6" class="svg-particle-gas"></circle>
+                <circle cx="226" cy="134" r="6" class="svg-particle-gas"></circle>
+                <circle cx="202" cy="70" r="6" class="svg-particle-gas"></circle>
+                <text x="200" y="26" text-anchor="middle" class="svg-label-text">هوا (گاز) تمام فضای بادکنک را پر می‌کند</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="controls-box">
+            <div class="controls-row">
+              <button type="button" class="btn btn-chip is-selected" id="btn-gas-boil" onclick="setGasMode('boil')">جوشاندن آب و بخار</button>
+              <button type="button" class="btn btn-chip" id="btn-gas-lid" onclick="setGasMode('lid')">گذاشتن درپوش شیشه‌ای خنک</button>
+              <button type="button" class="btn btn-chip" id="btn-gas-air" onclick="setGasMode('air')">هوا داخل بادکنک</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card card-sky">
+          <span class="badge badge-sky">دفترچه کارآگاه • پدیده سوم</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">گازها کجا می‌روند؟</h3>
+          <p class="prose" style="margin-top: var(--space-xs);">
+            اول جوشاندن آب را ببین، بعد درپوش خنک را روی بخار بگذار و در آخر بادکنک پر از هوا را بررسی کن. چه نتیجه‌ای می‌گیری؟
+          </p>
+          <div class="controls-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="btn-discover-3" onclick="markPhenomDiscovered(3)">
+              <i data-lucide="check-circle" width="18" height="18" aria-hidden="true"></i>
+              <span>ثبت کشف پدیده گاز و بخار</span>
+            </button>
+          </div>
+          <div id="discovery-note-3" class="discovery-box" style="display: none; margin-top: var(--space-md);">
+            <strong>یافته علمی کارآگاه:</strong>
+            <span>گازها (مثل هوا و بخار آب) شکل و حجم ثابتی ندارند و تمام فضای در دسترس را پر می‌کنند. بخار آب با سرد شدن دوباره به قطره آب مایع تبدیل می‌شود.</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="screen-footer">
+        <button type="button" class="btn btn-outline" onclick="goToScreen(1)">
+          <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          <span>بازگشت به شناسنامه</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToScreen(3)">
+          <span>رفتن به چالش مشاهده و استنباط</span>
+          <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Observation vs Inference Challenge -->
+    <section id="screen-3" class="screen" aria-label="چالش تفکیک مشاهده از استنباط">
+      <div class="guide-pair">
+        <div class="guide-card-obs">
+          <h2 class="subhead">👁️ مشاهده (چه دیدم؟)</h2>
+          <p class="prose">چیزی که دقیقاً با حواس پنج‌گانه (چشم، گوش، لامسه) در آزمایش می‌بینیم؛ بدون حدس زدن.</p>
+        </div>
+        <div class="guide-card-inf">
+          <h2 class="subhead">💡 استنباط (چه نتیجه‌ای گرفتم؟)</h2>
+          <p class="prose">نتیجه‌گیری و فکری که بر اساس مشاهدات درباره دلیل اتفاق یا ویژگی ماده انجام می‌دهیم.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="readout-strip" style="margin-bottom: var(--space-sm);">
+          <span class="badge" id="challenge-counter">کارت ۱ از ۸</span>
+          <span class="badge badge-positive" id="challenge-score-badge">امتیاز درست: ۰ از ۸</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="challenge-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="challenge-active-panel" class="challenge-card">
+        <span class="badge badge-grape" id="challenge-phenom-tag">مربوط به پدیده ذوب شدن یخ</span>
+        <p class="statement-text" id="challenge-statement">در حال بارگذاری کارت...</p>
+
+        <div class="choice-row">
+          <button type="button" class="choice-btn" id="btn-choose-obs" onclick="answerChallenge('obs')">
+            <i data-lucide="eye" width="22" height="22" aria-hidden="true"></i>
+            <span>این یک «مشاهده» است</span>
+          </button>
+          <button type="button" class="choice-btn" id="btn-choose-inf" onclick="answerChallenge('inf')">
+            <i data-lucide="lightbulb" width="22" height="22" aria-hidden="true"></i>
+            <span>این یک «استنباط» است</span>
+          </button>
+        </div>
+
+        <div id="challenge-feedback" class="feedback-banner" style="display: none;">
+          <strong id="feedback-title"></strong>
+          <span id="feedback-detail"></span>
+          <div style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="btn-next-card" onclick="nextChallengeCard()">
+              <span>کارت بعدی</span>
+              <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="challenge-complete-panel" class="card card-sky" style="display: none;">
+        <h3 class="section-title">عالی بود! همه کارت‌های چالش را دسته‌بندی کردی!</h3>
+        <p class="prose" style="margin-top: var(--space-xs);">
+          حالا می‌توانی جدول دسته‌بندی خودت را پایین ببینی یا برای دریافت کارنامه و مدال طلایی به صفحه آخر بروی.
+        </p>
+        <div style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="goToScreen(4)">
+            <span>مشاهده کارنامه و مدال طلایی</span>
+            <i data-lucide="award" width="20" height="20" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="buckets-grid">
+        <div class="card card-sky">
+          <h3 class="subhead">👁️ سبد «مشاهده‌ها»</h3>
+          <ul class="bucket-list" id="bucket-obs-list">
+            <li class="bucket-item">هنوز عبارتی دسته‌بندی نشده است.</li>
+          </ul>
+        </div>
+        <div class="card card-grape">
+          <h3 class="subhead">💡 سبد «استنباط‌ها»</h3>
+          <ul class="bucket-list" id="bucket-inf-list">
+            <li class="bucket-item">هنوز عبارتی دسته‌بندی نشده است.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="screen-footer">
+        <button type="button" class="btn btn-outline" onclick="goToScreen(2)">
+          <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          <span>بازگشت به آزمایشگاه</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="goToScreen(4)">
+          <span>کارنامه و مدال طلایی</span>
+          <i data-lucide="arrow-left" width="18" height="18" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Report Card & Golden Medal -->
+    <section id="screen-4" class="screen" aria-label="کارنامه و مدال طلایی">
+      <div class="medal-showcase">
+        <svg class="medal-svg" viewBox="0 0 180 210" aria-label="مدال طلایی کارآگاه علوم تجربی">
+          <!-- Ribbon -->
+          <path d="M55 10 L82 10 L96 86 L68 86 Z" class="svg-medal-ribbon"></path>
+          <path d="M125 10 L98 10 L84 86 L112 86 Z" class="svg-medal-ribbon-side"></path>
+          <!-- Outer Medal -->
+          <circle cx="90" cy="132" r="64" class="svg-medal-outer"></circle>
+          <circle cx="90" cy="132" r="52" class="svg-medal-inner"></circle>
+          <!-- Star -->
+          <polygon points="90,94 99,115 122,117 104,132 110,154 90,142 70,154 76,132 58,117 81,115" class="svg-medal-star"></polygon>
+        </svg>
+
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="badge badge-positive">گواهی افتخار کارآگاه علوم تجربی</span>
+          <h2 class="display" id="cert-student-heading">آفرین کارآگاه <em>کوچک</em>!</h2>
+          <p class="prose" id="cert-encouragement">
+            در حال محاسبه کارنامه علمی شما...
+          </p>
+          <p class="site-subtitle">
+            صادرشده از آزمایشگاه کارآگاه ماده • طراح و سرگروه آموزشی: یاسمن معدنی‌پور • اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا
+          </p>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="field-label">امتیاز نهایی ماموریت</span>
+          <span class="metric-value" id="metric-total-score">۰ / ۱۰۰</span>
+          <span class="prose">مجموع کاوش آزمایشگاه و دقت در چالش</span>
+        </div>
+        <div class="metric-card">
+          <span class="field-label">پدیده‌های کاوش‌شده</span>
+          <span class="metric-value" id="metric-lab-count">۰ از ۳</span>
+          <span class="prose">جامد (یخ)، مایع (ظرف‌ها)، گاز (بخار و هوا)</span>
+        </div>
+        <div class="metric-card">
+          <span class="field-label">دقت تفکیک مشاهده و استنباط</span>
+          <span class="metric-value" id="metric-quiz-count">۰ از ۸</span>
+          <span class="prose">تشخیص دقیق دیده‌ها از نتیجه‌گیری‌ها</span>
+        </div>
+      </div>
+
+      <div class="screen-footer">
+        <button type="button" class="btn btn-outline" onclick="goToScreen(3)">
+          <i data-lucide="arrow-right" width="18" height="18" aria-hidden="true"></i>
+          <span>بازگشت به چالش</span>
+        </button>
+
+        <div class="controls-row">
+          <button type="button" class="btn btn-secondary" onclick="downloadCertificate()">
+            <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+            <span>دریافت متن کارنامه</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-reset-all" onclick="resetGame(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            <span>شروع دوباره آزمایش</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CHALLENGE_CARDS = [
+      {
+        id: 1,
+        phenom: `پدیده ذوب شدن یخ`,
+        text: `قطعه یخ اول شکل مشخصی داشت، اما بعد از گرم شدن کوچک‌تر شد و کنار آن آب جمع شد.`,
+        type: `obs`,
+        reason: `این جمله چیزی است که با چشم خودمان در ظرف آزمایش دیدیم؛ پس یک مشاهده است.`
+      },
+      {
+        id: 2,
+        phenom: `پدیده ذوب شدن یخ`,
+        text: `یخ یک ماده جامد است که با گرفتن گرما به مایع تبدیل می‌شود.`,
+        type: `inf`,
+        reason: `این جمله یک نتیجه‌گیری علمی درباره حالت ماده و علت تغییر آن است؛ پس استنباط است.`
+      },
+      {
+        id: 3,
+        phenom: `پدیده شکل‌پذیری مایع`,
+        text: `وقتی آب را از لیوان باریک به کاسه پهن ریختیم، شکل آب پهن و کوتاه شد.`,
+        type: `obs`,
+        reason: `تغییر شکل ظاهری آب در ظرف را مستقیماً با چشم دیدیم؛ پس مشاهده است.`
+      },
+      {
+        id: 4,
+        phenom: `پدیده شکل‌پذیری مایع`,
+        text: `مایع‌ها شکل ثابتی ندارند و همیشه شکل ظرف خود را می‌گیرند.`,
+        type: `inf`,
+        reason: `این یک قانون و نتیجه‌گیری کلی است که از آزمایش روی چند ظرف به دست آوردیم؛ پس استنباط است.`
+      },
+      {
+        id: 5,
+        phenom: `پدیده بخار آب و هوا`,
+        text: `از روی آب در حال جوش، بخار سفیدی به سمت بالا رفت و در اتاق ناپدید شد.`,
+        type: `obs`,
+        reason: `بالا رفتن و پخش شدن بخار چیزی بود که دقیقاً با چشم دیدیم؛ پس مشاهده است.`
+      },
+      {
+        id: 6,
+        phenom: `پدیده بخار آب و هوا`,
+        text: `گازها شکل و حجم ثابتی ندارند و تمام فضای اطراف خود را پر می‌کنند.`,
+        type: `inf`,
+        reason: `توضیح دادن ویژگی پنهان گازها نتیجه فکر کردن درباره آزمایش است؛ پس استنباط است.`
+      },
+      {
+        id: 7,
+        phenom: `پدیده میعان بخار آب`,
+        text: `وقتی درپوش شیشه‌ای خنک را بالای بخار گذاشتیم، قطره‌های ریز آب زیر شیشه جمع شد.`,
+        type: `obs`,
+        reason: `جمع شدن قطره‌های آب زیر شیشه یک اتفاق دیدنی در آزمایش است؛ پس مشاهده است.`
+      },
+      {
+        id: 8,
+        phenom: `پدیده میعان بخار آب`,
+        text: `بخار آب وقتی به جسم سرد برخورد می‌کند و خنک می‌شود، دوباره به آب مایع تبدیل می‌شود.`,
+        type: `inf`,
+        reason: `علت پیدایش قطره‌ها و تبدیل گاز به مایع را با استدلال علمی نتیجه گرفتیم؛ پس استنباط است.`
+      }
+    ];
+
+    let appState = {
+      currentScreen: 1,
+      studentName: ``,
+      activePhenom: 1,
+      iceTemp: -5,
+      liquidContainer: `tall`,
+      solidCompare: false,
+      gasMode: `boil`,
+      discoveredPhenoms: [],
+      challengeIndex: 0,
+      challengeAnswers: []
+    };
+
+    function toPersianDigits(num) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Safe fallback if host blocks transient writes
+        }
+      }
+    }
+
+    function goToScreen(stepNum) {
+      appState.currentScreen = stepNum;
+      for (let i = 1; i <= 4; i++) {
+        const scr = document.getElementById(`screen-` + i);
+        const pill = document.getElementById(`nav-step-` + i);
+        if (scr) {
+          if (i === stepNum) scr.classList.add(`is-visible`);
+          else scr.classList.remove(`is-visible`);
+        }
+        if (pill) {
+          pill.classList.remove(`is-active`);
+          if (i === stepNum) pill.classList.add(`is-active`);
+        }
+      }
+      if (stepNum === 4) {
+        renderReportCard();
+      }
+      saveAppState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function updateStudentName(val) {
+      appState.studentName = val.trim();
+      renderReportCard();
+      saveAppState();
+    }
+
+    function selectPhenom(num) {
+      appState.activePhenom = num;
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById(`tab-phenom-` + i);
+        const panel = document.getElementById(`panel-phenom-` + i);
+        if (tab) {
+          if (i === num) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+        if (panel) {
+          panel.style.display = (i === num) ? `grid` : `none`;
+        }
+      }
+      saveAppState();
+    }
+
+    function setIceTemp(val) {
+      const temp = Number(val);
+      appState.iceTemp = temp;
+      renderIceLab();
+      saveAppState();
+    }
+
+    function setIcePreset(val) {
+      const slider = document.getElementById(`ice-temp-slider`);
+      if (slider) slider.value = val;
+      setIceTemp(val);
+    }
+
+    function renderIceLab() {
+      const temp = appState.iceTemp;
+      const slider = document.getElementById(`ice-temp-slider`);
+      if (slider && Number(slider.value) !== temp) slider.value = temp;
+
+      const iceGroup = document.getElementById(`ice-cube-group`);
+      const waterRect = document.getElementById(`ice-water-rect`);
+      const heatGlow = document.getElementById(`ice-heat-glow`);
+      const thermoBar = document.getElementById(`thermo-bar`);
+      const thermoText = document.getElementById(`thermo-text`);
+      const stateBadge = document.getElementById(`ice-state-badge`);
+      const captionSvg = document.getElementById(`ice-caption-svg`);
+
+      if (thermoText) {
+        if (temp < 0) {
+          thermoText.textContent = toPersianDigits(Math.abs(temp)) + `- درجه`;
+        } else if (temp > 0) {
+          thermoText.textContent = toPersianDigits(temp) + `+ درجه`;
+        } else {
+          thermoText.textContent = `۰ درجه`;
+        }
+      }
+
+      // Thermometer height mapping (-10 to 40 -> bar y from 102 down to 18)
+      const ratio = Math.max(0, Math.min(1, (temp + 10) / 50));
+      if (thermoBar) {
+        const barH = Math.round(18 + ratio * 84);
+        thermoBar.setAttribute(`y`, String(122 - barH));
+        thermoBar.setAttribute(`height`, String(barH));
+      }
+
+      if (heatGlow) {
+        heatGlow.style.display = temp >= 24 ? `block` : `none`;
+      }
+
+      if (temp <= 0) {
+        if (iceGroup) iceGroup.setAttribute(`transform`, `translate(200, 162) scale(1)`);
+        if (waterRect) {
+          waterRect.setAttribute(`y`, `200`);
+          waterRect.setAttribute(`height`, `0`);
+        }
+        if (stateBadge) stateBadge.textContent = `حالت: جامد (شکل ثابت)`;
+        if (captionSvg) captionSvg.textContent = `یخ جامد است و شکل ثابت خودش را حفظ می‌کند`;
+      } else if (temp < 30) {
+        const meltFrac = temp / 30;
+        const scale = (1 - meltFrac * 0.65).toFixed(2);
+        const yPos = Math.round(162 + meltFrac * 18);
+        const waterH = Math.round(meltFrac * 42);
+        if (iceGroup) iceGroup.setAttribute(`transform`, `translate(200, ` + yPos + `) scale(` + scale + `)`);
+        if (waterRect) {
+          waterRect.setAttribute(`y`, String(200 - waterH));
+          waterRect.setAttribute(`height`, String(waterH));
+        }
+        if (stateBadge) stateBadge.textContent = `حالت: در حال ذوب شدن (جامد + مایع)`;
+        if (captionSvg) captionSvg.textContent = `با گرما، یخ کوچک‌تر می‌شود و آب مایع در ظرف جمع می‌شود`;
+      } else {
+        if (iceGroup) iceGroup.setAttribute(`transform`, `translate(200, 185) scale(0.05)`);
+        if (waterRect) {
+          waterRect.setAttribute(`y`, `152`);
+          waterRect.setAttribute(`height`, `48`);
+        }
+        if (stateBadge) stateBadge.textContent = `حالت: کاملاً مایع (شکل ظرف را گرفته)`;
+        if (captionSvg) captionSvg.textContent = `یخ کاملاً ذوب شد و به آب مایع تبدیل گردید`;
+      }
+    }
+
+    function setLiquidContainer(kind) {
+      appState.liquidContainer = kind;
+      renderLiquidLab();
+      saveAppState();
+    }
+
+    function toggleSolidCompare() {
+      appState.solidCompare = !appState.solidCompare;
+      renderLiquidLab();
+      saveAppState();
+    }
+
+    function renderLiquidLab() {
+      const kinds = [`tall`, `cone`, `wide`];
+      kinds.forEach(function(k) {
+        const grp = document.getElementById(`container-` + k);
+        const btn = document.getElementById(`btn-c-` + k);
+        if (grp) grp.style.display = (appState.liquidContainer === k) ? `block` : `none`;
+        if (btn) {
+          if (appState.liquidContainer === k) btn.classList.add(`is-selected`);
+          else btn.classList.remove(`is-selected`);
+        }
+      });
+
+      const cube = document.getElementById(`solid-compare-cube`);
+      const solidBtn = document.getElementById(`btn-solid-toggle`);
+      if (cube) cube.style.display = appState.solidCompare ? `block` : `none`;
+      if (solidBtn) {
+        if (appState.solidCompare) solidBtn.classList.add(`is-selected`);
+        else solidBtn.classList.remove(`is-selected`);
+      }
+    }
+
+    function setGasMode(mode) {
+      appState.gasMode = mode;
+      renderGasLab();
+      saveAppState();
+    }
+
+    function renderGasLab() {
+      const boilGrp = document.getElementById(`gas-mode-boil`);
+      const lidGrp = document.getElementById(`gas-cool-lid`);
+      const airGrp = document.getElementById(`gas-mode-air`);
+      const boilCaption = document.getElementById(`gas-boil-caption`);
+      const badge = document.getElementById(`gas-state-badge`);
+
+      const btnBoil = document.getElementById(`btn-gas-boil`);
+      const btnLid = document.getElementById(`btn-gas-lid`);
+      const btnAir = document.getElementById(`btn-gas-air`);
+
+      if (btnBoil) btnBoil.classList.toggle(`is-selected`, appState.gasMode === `boil`);
+      if (btnLid) btnLid.classList.toggle(`is-selected`, appState.gasMode === `lid`);
+      if (btnAir) btnAir.classList.toggle(`is-selected`, appState.gasMode === `air`);
+
+      if (appState.gasMode === `air`) {
+        if (boilGrp) boilGrp.style.display = `none`;
+        if (airGrp) airGrp.style.display = `block`;
+        if (badge) badge.textContent = `آزمایش: هوا (گاز) در بادکنک`;
+      } else {
+        if (boilGrp) boilGrp.style.display = `block`;
+        if (airGrp) airGrp.style.display = `none`;
+        if (lidGrp) lidGrp.style.display = (appState.gasMode === `lid`) ? `block` : `none`;
+        if (boilCaption) boilCaption.style.display = (appState.gasMode === `lid`) ? `none` : `block`;
+        if (badge) {
+          badge.textContent = (appState.gasMode === `lid`)
+            ? `آزمایش: سرد شدن بخار (میعان)`
+            : `آزمایش: جوشاندن و بخار آب`;
+        }
+      }
+    }
+
+    function markPhenomDiscovered(num) {
+      if (appState.discoveredPhenoms.indexOf(num) === -1) {
+        appState.discoveredPhenoms.push(num);
+      }
+      renderLabDiscoveryState();
+      saveAppState();
+    }
+
+    function renderLabDiscoveryState() {
+      const count = appState.discoveredPhenoms.length;
+      const badge = document.getElementById(`lab-progress-badge`);
+      if (badge) {
+        badge.textContent = `پدیده‌های کاوش‌شده: ` + toPersianDigits(count) + ` از ۳`;
+      }
+      for (let i = 1; i <= 3; i++) {
+        const done = appState.discoveredPhenoms.indexOf(i) !== -1;
+        const st = document.getElementById(`status-phenom-` + i);
+        const note = document.getElementById(`discovery-note-` + i);
+        const btn = document.getElementById(`btn-discover-` + i);
+        if (st) {
+          st.textContent = done ? `کشف شد ✓` : `در انتظار`;
+          st.className = done ? `badge badge-positive` : `badge`;
+        }
+        if (note) note.style.display = done ? `grid` : `none`;
+        if (btn) {
+          btn.disabled = done;
+        }
+      }
+      const step2Pill = document.getElementById(`nav-step-2`);
+      if (step2Pill) {
+        step2Pill.classList.toggle(`is-done`, count === 3);
+      }
+    }
+
+    function renderChallenge() {
+      const total = CHALLENGE_CARDS.length;
+      const answeredCount = appState.challengeAnswers.length;
+      const correctCount = appState.challengeAnswers.filter(function(a) { return a.isCorrect; }).length;
+
+      const counterEl = document.getElementById(`challenge-counter`);
+      const scoreBadge = document.getElementById(`challenge-score-badge`);
+      const progressFill = document.getElementById(`challenge-progress-fill`);
+      const activePanel = document.getElementById(`challenge-active-panel`);
+      const completePanel = document.getElementById(`challenge-complete-panel`);
+
+      if (scoreBadge) {
+        scoreBadge.textContent = `امتیاز درست: ` + toPersianDigits(correctCount) + ` از ` + toPersianDigits(total);
+      }
+      if (progressFill) {
+        progressFill.style.width = Math.round((answeredCount / total) * 100) + `%`;
+      }
+
+      // Render buckets
+      const obsList = document.getElementById(`bucket-obs-list`);
+      const infList = document.getElementById(`bucket-inf-list`);
+      const obsCards = [];
+      const infCards = [];
+
+      appState.challengeAnswers.forEach(function(ans) {
+        const card = CHALLENGE_CARDS.find(function(c) { return c.id === ans.cardId; });
+        if (!card) return;
+        if (card.type === `obs`) obsCards.push(card.text);
+        else infCards.push(card.text);
+      });
+
+      if (obsList) {
+        obsList.innerHTML = obsCards.length
+          ? obsCards.map(function(t) { return `<li class="bucket-item">` + t + `</li>`; }).join(``)
+          : `<li class="bucket-item">هنوز عبارتی دسته‌بندی نشده است.</li>`;
+      }
+      if (infList) {
+        infList.innerHTML = infCards.length
+          ? infCards.map(function(t) { return `<li class="bucket-item">` + t + `</li>`; }).join(``)
+          : `<li class="bucket-item">هنوز عبارتی دسته‌بندی نشده است.</li>`;
+      }
+
+      const step3Pill = document.getElementById(`nav-step-3`);
+      if (step3Pill) {
+        step3Pill.classList.toggle(`is-done`, answeredCount === total);
+      }
+
+      if (answeredCount >= total) {
+        if (activePanel) activePanel.style.display = `none`;
+        if (completePanel) completePanel.style.display = `block`;
+        return;
+      }
+
+      if (activePanel) activePanel.style.display = `grid`;
+      if (completePanel) completePanel.style.display = `none`;
+
+      const idx = Math.min(appState.challengeIndex, total - 1);
+      const currentCard = CHALLENGE_CARDS[idx];
+      if (!currentCard) return;
+
+      if (counterEl) {
+        counterEl.textContent = `کارت ` + toPersianDigits(idx + 1) + ` از ` + toPersianDigits(total);
+      }
+
+      const tagEl = document.getElementById(`challenge-phenom-tag`);
+      const stmtEl = document.getElementById(`challenge-statement`);
+      if (tagEl) tagEl.textContent = currentCard.phenom;
+      if (stmtEl) stmtEl.textContent = currentCard.text;
+
+      const existing = appState.challengeAnswers.find(function(a) { return a.cardId === currentCard.id; });
+      const btnObs = document.getElementById(`btn-choose-obs`);
+      const btnInf = document.getElementById(`btn-choose-inf`);
+      const fbBox = document.getElementById(`challenge-feedback`);
+      const fbTitle = document.getElementById(`feedback-title`);
+      const fbDetail = document.getElementById(`feedback-detail`);
+
+      if (existing) {
+        if (btnObs) btnObs.disabled = true;
+        if (btnInf) btnInf.disabled = true;
+        if (fbBox) {
+          fbBox.style.display = `grid`;
+          fbBox.className = existing.isCorrect ? `feedback-banner is-correct` : `feedback-banner is-wrong`;
+        }
+        if (fbTitle) {
+          fbTitle.textContent = existing.isCorrect
+            ? `آفرین کارآگاه! کاملاً درست تشخیص دادی.`
+            : `نزدیک بود! این کارت در دسته «` + (currentCard.type === `obs` ? `مشاهده` : `استنباط`) + `» قرار می‌گیرد.`;
+        }
+        if (fbDetail) fbDetail.textContent = currentCard.reason;
+      } else {
+        if (btnObs) btnObs.disabled = false;
+        if (btnInf) btnInf.disabled = false;
+        if (fbBox) fbBox.style.display = `none`;
+      }
+    }
+
+    function answerChallenge(choice) {
+      const idx = appState.challengeIndex;
+      const card = CHALLENGE_CARDS[idx];
+      if (!card) return;
+      const already = appState.challengeAnswers.find(function(a) { return a.cardId === card.id; });
+      if (already) return;
+
+      appState.challengeAnswers.push({
+        cardId: card.id,
+        choice: choice,
+        isCorrect: choice === card.type
+      });
+
+      renderChallenge();
+      saveAppState();
+    }
+
+    function nextChallengeCard() {
+      if (appState.challengeIndex < CHALLENGE_CARDS.length - 1) {
+        appState.challengeIndex += 1;
+      }
+      renderChallenge();
+      saveAppState();
+    }
+
+    function computeScores() {
+      const labCount = appState.discoveredPhenoms.length;
+      const quizCorrect = appState.challengeAnswers.filter(function(a) { return a.isCorrect; }).length;
+      const totalScore = Math.round((labCount / 3) * 40 + (quizCorrect / CHALLENGE_CARDS.length) * 60);
+      return { labCount: labCount, quizCorrect: quizCorrect, totalScore: totalScore };
+    }
+
+    function renderReportCard() {
+      const scores = computeScores();
+      const nameLabel = appState.studentName ? appState.studentName : `کوچک`;
+      const heading = document.getElementById(`cert-student-heading`);
+      const enc = document.getElementById(`cert-encouragement`);
+      const mTotal = document.getElementById(`metric-total-score`);
+      const mLab = document.getElementById(`metric-lab-count`);
+      const mQuiz = document.getElementById(`metric-quiz-count`);
+
+      if (heading) {
+        heading.innerHTML = `آفرین کارآگاه <em>` + escapeHtml(nameLabel) + `</em>!`;
+      }
+      if (mTotal) mTotal.textContent = toPersianDigits(scores.totalScore) + ` / ۱۰۰`;
+      if (mLab) mLab.textContent = toPersianDigits(scores.labCount) + ` از ۳`;
+      if (mQuiz) mQuiz.textContent = toPersianDigits(scores.quizCorrect) + ` از ۸`;
+
+      if (enc) {
+        if (scores.totalScore >= 85) {
+          enc.textContent = `شگفت‌انگیز بود! تو همه پدیده‌های جامد، مایع و گاز را با دقت آزمایش کردی و مثل یک دانشمند واقعی توانستی مشاهده‌ها را از استنباط‌ها جدا کنی. مدال طلایی کارآگاه علوم تجربی برازنده توست!`;
+        } else if (scores.totalScore >= 50) {
+          enc.textContent = `تلاش بسیار خوبی داشتی! بخش زیادی از پدیده‌های ماده را شناختی. اگر دوست داری امتیازت به ۱۰۰ برسد، می‌توانی به آزمایشگاه یا چالش برگردی و بقیه آزمایش‌ها را کامل کنی.`;
+        } else {
+          enc.textContent = `شروع خوبی بود کارآگاه! برای گرفتن امتیاز بالاتر و تکمیل مدال طلایی، به صفحه آزمایشگاه پدیده‌ها و چالش مشاهده و استنباط سر بزن و همه‌چیز را امتحان کن.`;
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function downloadCertificate() {
+      const scores = computeScores();
+      const student = appState.studentName ? appState.studentName : `کارآگاه کوچک`;
+      const reportText = [
+        `کارنامه و گواهی افتخار آزمایشگاه کارآگاه ماده`,
+        `علوم تجربی پایه سوم ابتدایی - درس سوم: مواد اطراف ما`,
+        `--------------------------------------------------`,
+        `نام دانش‌آموز: ` + student,
+        `امتیاز کل: ` + toPersianDigits(scores.totalScore) + ` از ۱۰۰`,
+        `پدیده‌های کاوش‌شده در آزمایشگاه: ` + toPersianDigits(scores.labCount) + ` از ۳`,
+        `تشخیص درست مشاهده و استنباط: ` + toPersianDigits(scores.quizCorrect) + ` از ۸`,
+        `--------------------------------------------------`,
+        `طراح و سرگروه آموزشی: یاسمن معدنی‌پور`,
+        `اداره تکنولوژی، گروه‌های آموزشی و بررسی محتوا`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-karagah-maddeh.txt`
+        });
+      }
+    }
+
+    function resetGame(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" width="18" height="18" aria-hidden="true"></i><span>برای تایید دوباره کلیک کن</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i><span>شروع دوباره آزمایش</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = {
+        currentScreen: 1,
+        studentName: ``,
+        activePhenom: 1,
+        iceTemp: -5,
+        liquidContainer: `tall`,
+        solidCompare: false,
+        gasMode: `boil`,
+        discoveredPhenoms: [],
+        challengeIndex: 0,
+        challengeAnswers: []
+      };
+
+      const nameInput = document.getElementById(`student-name`);
+      if (nameInput) nameInput.value = ``;
+
+      syncAllViews();
+      goToScreen(1);
+    }
+
+    function syncAllViews() {
+      const nameInput = document.getElementById(`student-name`);
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+      selectPhenom(appState.activePhenom || 1);
+      renderIceLab();
+      renderLiquidLab();
+      renderGasLab();
+      renderLabDiscoveryState();
+      renderChallenge();
+      renderReportCard();
+      goToScreen(appState.currentScreen || 1);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          // Start fresh if no saved state
+        }
+      }
+
+      syncAllViews();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
